@@ -1,90 +1,62 @@
-# 🎵 Mood-Based Music Recommendation System
+# Mood-Based Music Recommender
 
-## Project Overview
+A web app that detects your facial expression from a camera photo and recommends matching songs from YouTube, in the language you choose.
 
-A Python-based application that uses Computer Vision and facial emotion analysis to recommend music based on detected facial expressions.
-
-The application captures an image through a webcam, analyzes facial expressions using DeepFace, identifies the dominant emotion, and generates language-based music recommendations with YouTube search links.
+## Problem
+Choosing music that fits your mood takes effort. This app reads the expression on your face and suggests songs that match it.
 
 ## Features
-
-- Facial image capture using Streamlit.
-- Facial emotion analysis using DeepFace.
-- Detection of seven facial expression categories.
-- Emotion-based music genre mapping.
-- Multiple language preferences.
-- Emotion score visualization.
-- YouTube music search integration.
+- Capture a photo using your webcam
+- Detects 7 expressions: happy, sad, angry, neutral, fear, surprise, disgust
+- Shows the score for each expression as a bar chart
+- Recommends songs through the YouTube Data API and plays them inside the app
+- Language options: English, Hindi, Punjabi, Korean, Instrumental
+- Photos are processed in memory and are not saved
 
 ## Tech Stack
+Python, Streamlit, OpenCV, DeepFace (TensorFlow), YouTube Data API v3
 
-- Python
-- Streamlit
-- OpenCV
-- DeepFace
-- NumPy
-- Pandas
-- Pillow
+## How It Works
+1. The user captures a photo in the browser.
+2. DeepFace analyzes the face and returns a score for each expression.
+3. The highest-scoring expression is mapped to a mood-based search query, combined with the chosen language.
+4. The YouTube Data API returns matching songs, which are shown as video players. A "Find Music on YouTube" button is also provided as a fallback.
 
-## Workflow
-
-1. Select preferred music language.
-2. Capture facial image using webcam.
-3. Analyze facial expressions using DeepFace.
-4. Identify dominant facial expression.
-5. Map detected expression to a music genre.
-6. Generate a language-specific YouTube search link.
-
-## Emotion-Based Music Mapping
-
-| Facial Expression | Music Category |
-|---|---|
-| Happy | Pop / Upbeat |
-| Sad | Lo-fi / Relaxing |
-| Angry | Calm Instrumental |
-| Neutral | Acoustic |
-| Fear | Ambient |
-| Surprise | Energetic |
-| Disgust | Relaxing |
-
-## Supported Languages
-
-- English
-- Hindi
-- Punjabi
-- Korean
-- Instrumental
-
-## Installation
-
-```bash
-git clone https://github.com/Bajpaisaumya/mood_based-_music_facial_expression.git
-
-cd mood_based-_music_facial_expression
-
-pip install -r requirements.txt
+## Project Structure
+```
+├── streamlit_app.py     # Streamlit UI, emotion detection, recommendation flow
+├── youtube_fetcher.py   # YouTube Data API calls (language-aware search)
+├── emotion_detector.py  # Earlier standalone emotion detection script
+├── requirements.txt
+└── README.md
 ```
 
-## Run the Application
-
+## Run Locally
+```bash
+git clone https://github.com/Bajpaisaumya/mood_based-_music_facial_expression.git
+cd mood_based-_music_facial_expression
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+```
+Create a `.env` file in the project folder:
+```
+YOUTUBE_API_KEY=your_key_here
+```
+To get a key, create a project in the Google Cloud Console, enable **YouTube Data API v3**, and create an API key. Then run:
 ```bash
 streamlit run streamlit_app.py
 ```
+Allow camera access when the browser asks.
+
+## Limitations
+- Works on a single photo, so subtle or mixed expressions (for example a closed-mouth smile) can be misclassified.
+- Accuracy depends on lighting, camera angle and face visibility.
+- Facial expressions are only an estimate of mood, not actual emotion.
+- The free YouTube API quota allows roughly 100 searches per day.
+- Search results can sometimes include long mixes instead of single songs.
 
 ## Future Improvements
-
-- Integrate YouTube Data API to fetch actual video results.
-- Display video thumbnails and multiple recommendations.
-- Improve recommendation personalization.
-- Add user feedback functionality.
-- Improve application testing and error handling.
-
-## Author
-
-**Saumya Bajpai**
-
-Computer Science Engineering | AIML
-
-Interested in Artificial Intelligence, Machine Learning, Computer Vision and Generative AI.
-
-GitHub: https://github.com/Bajpaisaumya
+- Fine-tune a custom emotion model on a larger dataset
+- Real-time video detection
+- Save user favorites and listening history
