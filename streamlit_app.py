@@ -1,9 +1,9 @@
-
 import streamlit as st
 import cv2
 import numpy as np
 from deepface import DeepFace
 from urllib.parse import quote_plus
+from youtube_fetcher import get_songs
 
 
 # ==========================================
@@ -106,9 +106,9 @@ def detect_emotion(image):
     result = DeepFace.analyze(
         img_path=image,
         actions=["emotion"],
-        enforce_detection=True
+        enforce_detection=True,
+        
     )
-
     if isinstance(result, list):
         result = result[0]
 
@@ -161,11 +161,7 @@ def main():
 
         # Display captured image
 
-        st.image(
-            uploaded_image,
-            caption="Captured Image",
-            use_container_width=True
-        )
+        
 
         # Analyze button
 
@@ -223,6 +219,19 @@ def main():
                     "▶ Find Music on YouTube",
                     youtube_url
                 )
+
+                # Songs from YouTube API
+
+                try:
+                    songs = get_songs(emotion.lower(), language)
+                    for song in songs:
+                        st.write(f"**{song['title']}** by {song['channel']}")
+                        st.video(song["url"])
+                except Exception:
+                    st.warning(
+                        "Could not load songs right now. "
+                        "Use the YouTube button above."
+                    )
 
                 st.success(
                     "Your music recommendation is ready!"
